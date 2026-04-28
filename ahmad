@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdSense Revenue Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .calculator-form {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            color: white;
+            display: none;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .result-label {
+            font-weight: 600;
+        }
+
+        .result-value {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .total-revenue {
+            border-top: 2px solid rgba(255,255,255,0.3);
+            padding-top: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .total-value {
+            font-size: 2.5em;
+            margin-top: 10px;
+        }
+
+        .metrics-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 AdSense Calculator</h1>
+            <p>Estimate your Google AdSense earnings instantly</p>
+        </div>
+
+        <div class="calculator-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="pageviews">Daily Pageviews</label>
+                    <input type="number" id="pageviews" placeholder="10,000" min="0" value="10000">
+                </div>
+                <div class="form-group">
+                    <label for="ctr">Click-Through Rate (CTR %)</label>
+                    <input type="number" id="ctr" placeholder="1.5" min="0" max="10" step="0.1" value="1.5">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="cpc">Avg CPC ($)</label>
+                    <input type="number" id="cpc" placeholder="0.50" min="0" step="0.01" value="0.50">
+                </div>
+                <div class="form-group">
+                    <label for="rpm">RPM ($)</label>
+                    <input type="number" id="rpm" placeholder="5.00" min="0" step="0.01" value="5.00">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="period">Calculate for</label>
+                    <select id="period">
+                        <option value="30">30 Days (Monthly)</option>
+                        <option value="90">90 Days (Quarterly)</option>
+                        <option value="365">365 Days (Yearly)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="adPosition">Ad Position</label>
+                    <select id="adPosition">
+                        <option value="1">Above Fold (Best)</option>
+                        <option value="0.8">Mixed Positions</option>
+                        <option value="0.6">Below Fold</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="calculate-btn" onclick="calculateEarnings()">Calculate Earnings</button>
+
+            <div class="results" id="results">
+                <div class="result-item">
+                    <span class="result-label">Clicks:</span>
+                    <span class="result-value" id="clicks">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Impressions:</span>
+                    <span class="result-value" id="impressions">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Total Revenue:</span>
+                    <span class="result-value total-value" id="totalRevenue">$0</span>
+                </div>
+            </div>
+
+            <div class="metrics-info">
+                <h3>📊 Typical AdSense Metrics</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>CTR:</strong> 0.5-3% (avg 1.5%)
+                    </div>
+                    <div class="info-item">
+                        <strong>CPC:</strong> $0.10-$2.00 (avg $0.50)
+                    </div>
+                    <div class="info-item">
+                        <strong>RPM:</strong> $2-$15 (avg $5)
+                    </div>
+                    <div class="info-item">
+                        <strong>Pageviews:</strong> New sites: 1K-10K/day
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateEarnings() {
+            // Get input values
+            const pageviews = parseFloat(document.getElementById('pageviews').value) || 0;
+            const ctr = parseFloat(document.getElementById('ctr').value) || 0;
+            const cpc = parseFloat(document.getElementById('cpc').value) || 0;
+            const rpm = parseFloat(document.getElementById('rpm').value) || 0;
+            const period = parseInt(document.getElementById('period').value);
+            const adPosition = parseFloat(document.getElementById('adPosition').value);
+
+            // Calculate metrics
+            const totalPageviews = pageviews * period;
+            const totalImpressions = totalPageviews * adPosition;
+            const totalClicks = totalImpressions * (ctr / 100);
+            
+            // Revenue calculations (using both CPC and RPM for accuracy)
+            const revenueFromClicks = totalClicks * cpc;
+            const revenueFromRPM = (totalPageviews * rpm) / 1000;
+            const totalRevenue = Math.round((revenueFromClicks + revenueFromRPM) / 2);
+
+            // Display results
+            document.getElementById('clicks').textContent = totalClicks.toLocaleString();
+            document.getElementById('impressions').textContent = Math.round(totalImpressions).toLocaleString();
+            document.getElementById('totalRevenue').textContent = `$${totalRevenue.toLocaleString()}`;
+
+            // Show results
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Real-time calculation on input change
+        document.querySelectorAll('input, select').forEach(input => {
+            input.addEventListener('input', calculateEarnings);
+        });
+
+        // Initial calculation
+        calculateEarnings();
+    </script>
+</body>
+</html>
